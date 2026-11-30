@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,125,700;0,125,800;0,125,900;1,125,700;1,125,800;1,125,900&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=block" rel="stylesheet">
+<style>
+  @page { size: 1080px 1350px; margin: 0 }
+  :root{ --g:#00A859; --g2:#1FD47A; --g3:#5CFFAA; --ink:#03170c }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#000; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .art{position:relative; width:1080px; height:1350px; overflow:hidden; background:#020604; font-family:'Montserrat',sans-serif; color:#fff}
+  .L{position:absolute; inset:0; pointer-events:none}
+  .ax{font-family:'Archivo',sans-serif; font-stretch:125%}
+
+  /* ---------- fundo ---------- */
+  .bg{background:url(fundo.png) 62% 50%/cover no-repeat; filter:saturate(1.1) contrast(1.08) brightness(.92)}
+  .bgshade{background:
+     linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.66) 34%, rgba(0,0,0,.16) 58%, rgba(0,0,0,0) 74%),
+     linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,0) 28%),
+     linear-gradient(0deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,0) 22%)}
+  .halo{position:absolute; left:440px; top:400px; width:720px; height:720px; border-radius:50%;
+        background:radial-gradient(circle, rgba(70,255,160,.50) 0%, rgba(0,168,89,.24) 36%, rgba(0,168,89,0) 68%); mix-blend-mode:screen}
+
+  /* ---------- herói ---------- */
+  .hero{position:absolute; left:356px; top:486px; width:760px;
+        filter:drop-shadow(0 26px 34px rgba(0,0,0,.62)) drop-shadow(0 0 30px rgba(31,212,122,.20))}
+  .refl{position:absolute; left:356px; top:1294px; width:760px; transform:scaleY(-1); opacity:.26; filter:blur(1.6px);
+        -webkit-mask-image:linear-gradient(to top, #000 0, rgba(0,0,0,.5) 50px, transparent 150px); mask-image:linear-gradient(to top, #000 0, rgba(0,0,0,.5) 50px, transparent 150px)}
+  .cshadow{position:absolute; left:426px; top:1276px; width:460px; height:60px;
+        background:radial-gradient(ellipse at center, rgba(0,0,0,.92) 0%, rgba(0,0,0,.6) 38%, rgba(0,0,0,0) 72%); filter:blur(5px)}
+  .haze{position:absolute; left:260px; top:1120px; width:980px; height:340px; mix-blend-mode:screen; filter:blur(14px);
+        background:radial-gradient(ellipse at 50% 100%, rgba(70,255,160,.30), rgba(0,168,89,.10) 46%, transparent 70%)}
+
+  /* ---------- primeiro plano ---------- */
+  .orn{position:absolute; left:744px; top:-88px; width:410px; filter:blur(1.6px) drop-shadow(0 22px 26px rgba(0,0,0,.55))}
+  .bokeh i{position:absolute; border-radius:50%}
+  .grain{background:url(grain.png) 0 0/1080px 1350px; mix-blend-mode:overlay; opacity:.26}
+  .vig{background:radial-gradient(120% 90% at 55% 52%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)}
+
+  .ghost{position:absolute; left:34px; top:902px; font-style:italic; font-weight:900; font-size:168px; line-height:1; letter-spacing:-.02em; color:transparent;
+        -webkit-text-stroke:1.6px rgba(92,255,170,.20)}
+  .spark{position:absolute; z-index:6; filter:drop-shadow(0 0 5px rgba(170,255,214,.95)) drop-shadow(0 0 14px rgba(43,229,132,.7))}
+  .z{position:absolute; z-index:5}
+  .logo{left:56px; top:42px; width:160px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+
+  .kick{left:60px; top:192px; transform:skewX(-12deg); background:linear-gradient(180deg,#39E88D 0%,#00A859 100%); padding:7px 20px 7px 18px;
+        box-shadow:0 8px 20px rgba(0,168,89,.45), inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -3px 6px rgba(0,70,35,.4)}
+  .kick span{display:block; transform:skewX(12deg); font-style:italic; font-weight:800; font-size:16.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink)}
+
+  .head{left:44px; top:224px; width:860px; height:380px; overflow:visible}
+
+  .body{left:60px; top:584px; width:352px; padding-left:20px; border-left:4px solid var(--g2); font-size:21.5px; line-height:1.42; font-weight:500; color:#E3ECE6; text-shadow:0 2px 10px rgba(0,0,0,.85)}
+  .body b{font-weight:800; color:#fff}
+  .body em{font-style:normal; font-weight:800; color:var(--g3)}
+
+  .list{left:60px; top:744px; display:flex; flex-direction:column; gap:15px}
+  .list div{display:flex; align-items:center; gap:14px; font-weight:700; font-size:20.5px; letter-spacing:-.005em; text-shadow:0 2px 8px rgba(0,0,0,.8)}
+  .list .ck{flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+        background:radial-gradient(circle at 35% 28%, #7CFFB9 0%, #1FD47A 38%, #00A859 70%, #007F45 100%);
+        box-shadow:inset 0 -3px 5px rgba(0,60,30,.5), 0 5px 12px rgba(0,168,89,.45)}
+  .list .ck svg{width:17px; height:17px}
+
+  .ctalabel{left:62px; top:1092px; font-style:italic; font-weight:800; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--g3); text-shadow:0 2px 8px rgba(0,0,0,.8)}
+  .cta{left:58px; top:1122px; width:384px; height:80px; border-radius:999px; display:flex; align-items:center; gap:14px; padding:0 10px 0 10px;
+        background:linear-gradient(180deg,#63FBAB 0%,#22D97E 30%,#00A859 62%,#008A49 100%);
+        box-shadow:inset 0 2.5px 0 rgba(255,255,255,.65), inset 0 -8px 14px rgba(0,60,30,.50), 0 5px 0 #04502c, 0 18px 34px rgba(0,168,89,.42), 0 10px 20px rgba(0,0,0,.5)}
+  .cta .ic{flex:none; width:58px; height:58px; border-radius:50%; background:radial-gradient(circle at 35% 28%, #17402b 0%, #06170e 70%); display:grid; place-items:center;
+        box-shadow:inset 0 2px 3px rgba(255,255,255,.18), 0 2px 6px rgba(0,0,0,.4)}
+  .cta .ic svg{width:28px; height:28px}
+  .cta .tx{font-style:italic; font-weight:900; font-size:19px; line-height:1.05; letter-spacing:.005em; text-transform:uppercase; color:var(--ink); white-space:nowrap}
+  .cta .tx small{display:block; font-family:'Montserrat'; font-style:normal; font-weight:700; font-size:12.5px; letter-spacing:.06em; opacity:.8; margin-bottom:3px}
+
+  .foot{left:62px; top:1250px; display:flex; align-items:center; gap:10px; font-weight:600; font-size:18.5px; color:#cfdad3; letter-spacing:.01em}
+  .foot svg{width:23px; height:23px}
+
+  .legal{left:62px; top:1288px; font-size:11.5px; line-height:1.45; font-weight:500; color:rgba(225,236,229,.62); letter-spacing:.01em}
+  .seal{left:842px; top:1106px; width:232px; height:232px; transform:rotate(-11deg); filter:drop-shadow(0 16px 18px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(31,212,122,.35))}
+</style>
+</head>
+<body>
+<div class="art" id="art">
+  <!-- fundo -->
+  <div class="L bg"></div>
+  <div class="L bgshade"></div>
+  <div class="halo"></div>
+
+  <div class="ghost ax">2027</div>
+
+  <!-- herói: foto do boneco + caixa -->
+  <div class="cshadow"></div>
+  <img class="refl" src="hero.png" alt="">
+  <img class="hero" src="hero.png" alt="">
+  <div class="haze"></div>
+
+  <!-- textos -->
+  <img class="z logo" src="logo.svg" alt="URUZ FIT">
+  <div class="z kick ax"><span>Campanha de Natal</span></div>
+
+  <svg class="z head" viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF"/><stop offset=".46" stop-color="#F1F6F3"/><stop offset=".54" stop-color="#BFCDC5"/>
+        <stop offset=".60" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5E0DA"/>
+      </linearGradient>
+      <linearGradient id="gface" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#B9FFDA"/><stop offset=".28" stop-color="#3BF08F"/><stop offset=".62" stop-color="#00A859"/><stop offset="1" stop-color="#007A42"/>
+      </linearGradient>
+      <filter id="bevel" x="-4%" y="-12%" width="108%" height="130%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="b"/>
+        <feSpecularLighting in="b" surfaceScale="5" specularConstant="1.05" specularExponent="26" lighting-color="#ffffff" result="s">
+          <feDistantLight azimuth="235" elevation="46"/>
+        </feSpecularLighting>
+        <feComposite in="s" in2="SourceAlpha" operator="in" result="si"/>
+        <feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1" lighting-color="#ffffff" result="d">
+          <feDistantLight azimuth="235" elevation="62"/>
+        </feDiffuseLighting>
+        <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="0.55" k2="0.45" k3="0" k4="0" result="lit"/>
+        <feComposite in="lit" in2="SourceAlpha" operator="in" result="litc"/>
+        <feComposite in="litc" in2="si" operator="arithmetic" k1="0" k2="1" k3="0.85" k4="0"/>
+      </filter>
+      <filter id="soft" x="-20%" y="-30%" width="140%" height="170%"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="glow" x="-20%" y="-40%" width="140%" height="190%"><feGaussianBlur stdDeviation="16"/></filter>
+    </defs>
+    <g id="hl" font-family="Archivo, sans-serif" font-style="italic" font-weight="900" style="font-stretch:125%; letter-spacing:-0.012em"></g>
+  </svg>
+
+  <p class="z body">A URUZ FIT preparou <b>condições especiais de matrícula e planos</b> pra você <em>não esperar janeiro.</em></p>
+
+  <div class="z list">
+    <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#03170c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></span>Matrícula com condição especial</div>
+    <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#03170c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></span>Planos com benefícios de Natal</div>
+    <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#03170c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg></span>Comece 2027 já no ritmo</div>
+  </div>
+
+  <div class="z ctalabel ax">Quer abrir o seu?</div>
+  <div class="z cta">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#5CFFAA" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5L10.6 13.4M21.5 2.5l-6.8 19-4.1-8.1-8.1-4.1 19-6.8z"/></svg></span>
+    <span class="tx ax"><small>CHAMA A GENTE NO DIRECT</small>Mande "PRESENTE"</span>
+  </div>
+
+  <div class="z foot"><svg viewBox="0 0 24 24" fill="none" stroke="#cfdad3" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#cfdad3" stroke="none"/></svg>@uruzfit.academia</div>
+
+  <p class="z legal">Consulte as condições com a nossa equipe.<br>Válido até 08/12/2026 ou enquanto durarem as vagas.</p>
+
+  <!-- selo de urgência -->
+  <svg class="z seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="sg" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#8CFFC2"/><stop offset=".32" stop-color="#22D97E"/><stop offset=".7" stop-color="#00A859"/><stop offset="1" stop-color="#006B39"/></radialGradient>
+      <path id="arcb" d="M 28 100 A 72 72 0 0 0 172 100"/>
+      <path id="arct" d="M 36 100 A 64 64 0 0 1 164 100"/>
+      <filter id="sbev" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/>
+        <feSpecularLighting in="b" surfaceScale="5" specularConstant=".9" specularExponent="22" lighting-color="#ffffff" result="s"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+        <feComposite in="s" in2="SourceAlpha" operator="in" result="si"/>
+        <feComposite in="SourceGraphic" in2="si" operator="arithmetic" k1="0" k2="1" k3=".7" k4="0"/>
+      </filter>
+    </defs>
+    <g id="sealshape"></g>
+    <circle cx="100" cy="100" r="84" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6" stroke-dasharray="2.5 4.5"/>
+    <g font-family="Archivo, sans-serif" style="font-stretch:125%" text-anchor="middle" fill="#fff">
+      <text font-weight="900" font-size="14" letter-spacing="1.6"><textPath href="#arct" startOffset="50%">SOMENTE ATÉ</textPath></text>
+      <text x="99" y="114" font-style="italic" font-weight="900" font-size="43" letter-spacing="-1" stroke="#03341d" stroke-width="5" paint-order="stroke" stroke-linejoin="round">08/12</text>
+      <text font-weight="900" font-size="11.8" letter-spacing=".5" fill="#ffffff"><textPath href="#arcb" startOffset="50%">VAGAS LIMITADAS</textPath></text>
+    </g>
+  </svg>
+
+  <!-- brilhos -->
+  <svg class="spark" style="left:816px;top:118px;width:54px" viewBox="0 0 100 100"><path d="M50 0C52 38 62 48 100 50 62 52 52 62 50 100 48 62 38 52 0 50 38 48 48 38 50 0Z" fill="#fff"/></svg>
+  <svg class="spark" style="left:690px;top:902px;width:36px" viewBox="0 0 100 100"><path d="M50 0C52 38 62 48 100 50 62 52 52 62 50 100 48 62 38 52 0 50 38 48 48 38 50 0Z" fill="#fff"/></svg>
+  <svg class="spark" style="left:52px;top:304px;width:30px" viewBox="0 0 100 100"><path d="M50 0C52 38 62 48 100 50 62 52 52 62 50 100 48 62 38 52 0 50 38 48 48 38 50 0Z" fill="#fff"/></svg>
+  <svg class="spark" style="left:1010px;top:1108px;width:30px" viewBox="0 0 100 100"><path d="M50 0C52 38 62 48 100 50 62 52 52 62 50 100 48 62 38 52 0 50 38 48 48 38 50 0Z" fill="#fff"/></svg>
+
+  <!-- primeiro plano -->
+  <img class="orn" src="enfeites.png" alt="">
+  <div class="L bokeh" id="bokeh" style="z-index:6"></div>
+  <div class="L vig" style="z-index:7"></div>
+  <div class="L grain" style="z-index:8"></div>
+</div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, attrs, parent, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; parent.appendChild(e); return e; };
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+
+/* título 3D: sombra projetada + extrusão + face com bisel */
+function line(g, txt, size, x, y, face, depth, exTop, exBot, glowColor) {
+  const base = { x, y, 'font-size': size };
+  mk('text', { ...base, x: x + depth + 10, y: y + depth + 16, fill: '#000', opacity: .6, filter: 'url(#soft)' }, g, txt);
+  if (glowColor) mk('text', { ...base, fill: glowColor, opacity: .55, filter: 'url(#glow)' }, g, txt);
+  for (let i = depth; i >= 1; i--) {
+    const c = rgb(mix(exTop, exBot, i / depth));
+    mk('text', { ...base, x: x + i, y: y + i * 1.15, fill: c, stroke: c, 'stroke-width': 7, 'stroke-linejoin': 'round' }, g, txt);
+  }
+  mk('text', { ...base, fill: '#04130b', stroke: '#04130b', 'stroke-width': 7, 'stroke-linejoin': 'round' }, g, txt);
+  mk('text', { ...base, fill: `url(#${face})`, filter: 'url(#bevel)' }, g, txt);
+}
+const g = document.getElementById('hl');
+line(g, 'SEU PRESENTE', 66, 14, 70, 'chrome', 8,  [12, 86, 50], [3, 30, 17]);
+line(g, 'DE NATAL',    104, 12, 171, 'gface', 12, [3, 96, 52], [1, 34, 19], '#19d67a');
+line(g, 'CHEGOU!',     110, 12, 278, 'chrome', 12, [12, 86, 50], [3, 30, 17]);
+
+/* selo estrelado */
+(function () {
+  const s = document.getElementById('sealshape'); const n = 22, R = 97, r = 88; let d = '';
+  for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n, rad = i % 2 ? r : R; d += (i ? 'L' : 'M') + (100 + rad * Math.cos(a)).toFixed(2) + ' ' + (100 + rad * Math.sin(a)).toFixed(2); }
+  mk('path', { d: d + 'Z', fill: '#03341d', transform: 'translate(2.5,4)' }, s);
+  mk('path', { d: d + 'Z', fill: 'url(#sg)', stroke: '#eafff3', 'stroke-width': 2.2, 'stroke-linejoin': 'round', filter: 'url(#sbev)' }, s);
+})();
+
+/* bokeh / partículas de neve em primeiro plano (determinístico) */
+(function () {
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const cols = ['255,255,255', '255,236,190', '120,255,185', '255,255,255'];
+  const b = document.getElementById('bokeh');
+  for (let i = 0; i < 46; i++) {
+    const big = rnd() < .22, d = big ? 14 + rnd() * 34 : 2.5 + rnd() * 6;
+    const x = rnd() * 1080, y = rnd() * 1350;
+    if (x < 470 && y > 180 && y < 1230 && big) continue;         // não sujar a coluna de texto
+    const e = document.createElement('i'), c = cols[i % cols.length], o = big ? .10 + rnd() * .16 : .35 + rnd() * .5;
+    e.style.cssText = `left:${x}px;top:${y}px;width:${d}px;height:${d}px;background:radial-gradient(circle, rgba(${c},${o}) 0%, rgba(${c},${o * .55}) 55%, rgba(${c},0) 72%);filter:blur(${big ? 3 + rnd() * 4 : rnd() * 1.2}px)`;
+    b.appendChild(e);
+  }
+})();
+</script>
+</body>
+</html>
