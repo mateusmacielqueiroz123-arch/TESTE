@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=block" rel="stylesheet">
+<style>
+  @page { size: 1080px 1350px; margin: 0 }
+  :root{ --green:#00A859; --green-hi:#12C46A; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#000; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .art{position:relative; width:1080px; height:1350px; overflow:hidden; color:#fff; font-family:'Montserrat',sans-serif;
+       background:#03140b url(padrao-bg.png) center/cover no-repeat}
+  .art::before{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 40%, rgba(0,0,0,.12) 58%, rgba(0,0,0,0) 64%)}
+  .z{position:absolute; z-index:3}
+  .c{left:0; right:0; display:flex; justify-content:center}
+
+  /* faixas diagonais */
+  .band{position:absolute; z-index:4; height:62px; width:900px; background:var(--green); display:flex; align-items:center; gap:46px;
+    font-weight:800; font-size:24px; letter-spacing:.2em; text-transform:uppercase; white-space:nowrap; overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.45); padding-left:30px}
+  .band span{flex:none}
+  .b1{left:-300px; top:36px; transform:rotate(-16deg)}
+  .b2{right:-330px; top:60px; transform:rotate(22deg)}
+
+  /* etiqueta */
+  .tagwrap{top:106px}
+  .tag{position:relative; width:470px; height:228px}
+  .tag .t1{position:absolute; left:0; top:0; height:150px; width:470px; background:var(--green);
+    clip-path:polygon(0 0, 84% 0, 100% 50%, 84% 100%, 0 100%); border-radius:18px 0 0 18px;
+    display:flex; align-items:center; padding-left:50px; font-weight:800; font-size:122px; letter-spacing:-.03em;
+    box-shadow:0 14px 40px rgba(0,0,0,.4)}
+  .tag .hole{position:absolute; left:378px; top:63px; width:24px; height:24px; border-radius:50%; background:#04150b}
+  .tag .t2{position:absolute; left:40px; top:128px; width:360px; height:96px; border:4px solid #fff; border-radius:16px; background:#000;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:50px; letter-spacing:.01em}
+  .tag .ico{position:absolute; left:-44px; top:108px; width:86px; height:86px; border-radius:50%; background:#fff; display:grid; place-items:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .tag .ico svg{width:46px; height:46px}
+
+  /* caixa principal */
+  .main{top:354px}
+  .main .box{width:820px; border:4px solid #fff; border-radius:30px; padding:18px 30px 22px; text-align:center; background:rgba(0,0,0,.28)}
+  .main .l1{font-weight:800; font-size:34px; letter-spacing:.01em; text-transform:uppercase}
+  .main .l2{font-weight:900; font-size:112px; line-height:.95; letter-spacing:-.03em; text-transform:uppercase;
+    background:linear-gradient(180deg,#3BF08F 0%, #00A859 75%); -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+  .main .l3{font-weight:800; font-size:52px; line-height:1; letter-spacing:-.01em; text-transform:uppercase; margin-top:6px}
+
+  /* linha de caixas */
+  .row{top:620px; gap:16px}
+  .date{width:300px; height:150px; background:var(--green); border-radius:24px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .date .a{font-weight:800; font-size:22px; text-transform:uppercase}
+  .date .b{font-weight:900; font-size:76px; line-height:.95; letter-spacing:-.03em}
+  .date .d{font-weight:800; font-size:24px}
+  .split{width:504px; height:150px; border:4px solid #fff; border-radius:24px; overflow:hidden; display:flex; background:rgba(0,0,0,.35)}
+  .split .s1{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:.95}
+  .split .s1 .x{font-weight:900; font-size:46px; letter-spacing:-.02em}
+  .split .s1 .y{font-weight:800; font-size:22px; text-transform:uppercase; margin-top:6px}
+  .split .s2{width:224px; background:var(--green); display:flex; flex-direction:column; justify-content:center; padding:0 16px; text-align:center;
+    font-weight:800; font-size:19px; line-height:1.2; text-transform:uppercase}
+  .split .s2 b{display:block; font-weight:900; font-size:25px; letter-spacing:-.01em; margin:3px 0}
+
+  .line{top:792px; font-weight:700; font-size:31px; letter-spacing:-.01em; text-shadow:0 3px 12px rgba(0,0,0,.7)}
+  .line em{font-style:normal; color:#3BF08F}
+
+  .brand{top:1176px; flex-direction:column; align-items:center; gap:6px}
+  .brand img{width:150px; filter:brightness(0) invert(1) drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+  .brand .h{font-weight:600; font-size:19px; color:#fff; letter-spacing:.02em; text-shadow:0 2px 6px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div class="art">
+  <div class="band b1"><span>Natal Uruz Fit</span><span>★</span><span>Natal Uruz Fit</span><span>★</span><span>Natal Uruz Fit</span><span>★</span><span>Natal Uruz Fit</span></div>
+  <div class="band b2"><span>Natal Uruz Fit</span><span>★</span><span>Natal Uruz Fit</span><span>★</span><span>Natal Uruz Fit</span><span>★</span><span>Natal Uruz Fit</span></div>
+
+  <div class="z c tagwrap"><div class="tag">
+    <div class="t1">Natal</div><div class="hole"></div>
+    <div class="t2">URUZ FIT</div>
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#04150b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-4-5.5-1.5S10 8 12 8zm0 0c1.5-3 5-4 5.5-1.5S14 8 12 8z"/></svg></div>
+  </div></div>
+
+  <div class="z c main"><div class="box">
+    <div class="l1">Condições especiais de</div>
+    <div class="l2">Matrícula</div>
+    <div class="l3">e planos de Natal</div>
+  </div></div>
+
+  <div class="z c row">
+    <div class="date"><span class="a">Somente até</span><span class="b">08/12</span><span class="d">de dezembro</span></div>
+    <div class="split">
+      <div class="s1"><span class="x">VAGAS</span><span class="x">LIMITADAS</span><span class="y">Garanta a sua</span></div>
+      <div class="s2">Mande<b>"PRESENTE"</b>no direct</div>
+    </div>
+  </div>
+
+  <div class="z c line"><span>Não espere janeiro. Seu 2027 começa <em>agora!</em></span></div>
+
+  <div class="z c brand"><img src="logo-uruz-vetor.svg" alt="URUZ FIT"><span class="h">@uruzfit.academia</span></div>
+</div>
+</body>
+</html>
