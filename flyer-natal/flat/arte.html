@@ -6,8 +6,7 @@
 <style>
   @page { size: 1080px 1350px; margin: 0 }
   :root{ --g:#00A859; --g2:#16C46C; --g3:#4BE897; --bg:#0A0D0B; --ink:#06140C;
-         --flat:linear-gradient(165deg, #2FDB85 0%, #10BE67 32%, #00A859 64%, #008A4A 100%);
-         --flat-d:linear-gradient(165deg, #11A55C 0%, #008F4B 45%, #006E3A 100%) }
+         --flat:linear-gradient(165deg, #30CD80 0%, #1CAC63 18%, #08863A 34%, #037C34 50%, #03884A 75%, #038C52 100%) }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{background:#000; -webkit-print-color-adjust:exact; print-color-adjust:exact}
   .art{position:relative; width:1080px; height:1350px; overflow:hidden; background:var(--bg); font-family:'Montserrat',sans-serif; color:#fff}
@@ -20,13 +19,11 @@
   .dim{background:linear-gradient(90deg, rgba(10,13,11,.74) 0%, rgba(10,13,11,.46) 50%, rgba(10,13,11,.25) 100%)}
 
   /* ---------- formas chapadas com grão ---------- */
-  .shape{position:absolute; inset:0; background-blend-mode:multiply, soft-light, normal}
+  .shape{position:absolute; inset:0}
   .bolt-a{clip-path:polygon(924px -80px, 1284px -80px, 980px 500px, 1244px 500px, 564px 1300px, 820px 638px, 580px 638px);
-        background:url(speckle.png) 0 0/620px 620px, url(nuvem.png) 0 0/1080px 1350px, var(--flat)}
+        background:var(--flat)}
   .bolt-b{clip-path:polygon(1030px 700px, 1220px 700px, 1060px 930px, 1200px 930px, 840px 1340px, 975px 990px, 880px 990px);
-        background:url(speckle.png) 40px 90px/620px 620px, url(nuvem.png) 0 0/1080px 1350px, var(--flat)}
-  .bolt-s{clip-path:polygon(110px 452px, 262px 452px, 134px 610px, 245px 610px, -40px 830px, 66px 660px, -34px 660px);
-        background:url(speckle.png) 70px 20px/620px 620px, url(nuvem.png) 0 0/1080px 1350px, var(--flat-d)}
+        background:var(--flat)}
 
   /* ---------- herói ---------- */
   .hero{position:absolute; left:336px; top:434px; width:800px;
@@ -45,7 +42,7 @@
 
   /* datas */
   .dates{left:62px; top:384px; height:70px; padding:0 26px 0 24px; display:flex; align-items:center; gap:14px; color:var(--ink);
-        background:url(speckle.png) 300px 200px/620px 620px, linear-gradient(180deg,#2BD880 0%, #00A859 100%); background-blend-mode:multiply, normal}
+        background:linear-gradient(180deg,#25BC6F 0%, #00924D 100%)}
   .dates .l, .dates .r{font-weight:800; font-size:12px; line-height:1.3; letter-spacing:.12em}
   .dates .n{font-weight:900; font-size:40px; letter-spacing:.01em; line-height:1}
   .dates i{display:block; width:2px; height:36px; background:rgba(6,20,12,.4)}
@@ -67,7 +64,7 @@
 
   /* chamada */
   .cta{left:62px; top:992px; width:356px; height:88px; display:flex; align-items:center; gap:16px; padding:0 16px 0 16px;
-       background:linear-gradient(rgba(241,245,242,.6), rgba(241,245,242,.6)), url(speckle.png) 120px 60px/620px 620px, #F1F5F2; background-blend-mode:normal, multiply, normal}
+       background:#E4E8E5}
   .cta .pin{flex:none; width:54px; height:54px; background:var(--ink); display:grid; place-items:center}
   .cta .pin svg{width:30px; height:30px}
   .cta span{font-weight:900; font-size:21.5px; line-height:1.14; letter-spacing:.02em; color:var(--ink); white-space:nowrap}
@@ -83,7 +80,6 @@
   /* ---------- objetos ---------- */
   .orn{position:absolute; left:762px; top:-30px; width:300px; transform:scaleX(-1); filter:drop-shadow(8px 14px 16px rgba(0,0,0,.45))}
   .db2{position:absolute; left:884px; top:1060px; width:310px; transform:rotate(24deg); filter:blur(6px) brightness(.8)}
-  .grain{background:url(grao.png) 0 0/1080px 1350px; mix-blend-mode:overlay; opacity:.34}
 </style>
 </head>
 <body>
@@ -152,7 +148,6 @@
   <img class="orn" src="enfeites-vermelho.png" alt="">
   <img class="db2" src="halter.png" alt="">
 
-  <div class="L grain" style="z-index:9"></div>
 </div>
 </body>
 </html>
