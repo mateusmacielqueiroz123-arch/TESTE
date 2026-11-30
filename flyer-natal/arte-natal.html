@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,900&display=block" rel="stylesheet">
+<style>
+  :root{ --green:#00A859; --green-hi:#19D67A; --white:#fff; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#000}
+  .art{position:relative; width:1080px; height:1920px; overflow:hidden; font-family:'Montserrat',sans-serif; color:#fff;
+       background:url(bg-natal.jpg) center/cover no-repeat}
+  /* escurece o topo para leitura do título */
+  .art::before{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 22%, rgba(0,0,0,.05) 44%, rgba(0,0,0,0) 60%, rgba(0,0,0,.35) 76%, rgba(0,0,0,.85) 100%)}
+  .abs{position:absolute; left:0; right:0; display:flex; justify-content:center}
+
+  .logo{top:280px; mix-blend-mode:screen} .logo img{width:230px}
+
+  .tag{top:470px}
+  .tag div{display:flex; align-items:center; gap:14px; background:var(--green); color:#fff; font-weight:800;
+    font-size:30px; letter-spacing:.14em; text-transform:uppercase; padding:12px 34px 12px 26px;
+    clip-path:polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%); padding-right:58px;
+    box-shadow:0 10px 30px rgba(0,168,89,.4)}
+  .tag svg{width:34px; height:34px}
+
+  h1{position:absolute; top:548px; left:0; right:0; text-align:center; text-transform:uppercase; font-weight:900; line-height:.95; letter-spacing:-.01em}
+  h1 .l1{display:block; font-size:120px; text-shadow:0 6px 30px rgba(0,0,0,.6)}
+  h1 .l2{display:block; font-size:112px; color:var(--green-hi);
+    background:linear-gradient(180deg,#3BF08F 0%, #00A859 70%); -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 26px rgba(0,168,89,.55)) drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+
+  .sub{top:790px; text-align:center; font-size:32px; font-weight:500; line-height:1.3; text-shadow:0 3px 14px rgba(0,0,0,.9)}
+  .sub b{font-weight:800}
+  .sub .hl{color:#3BF08F; font-weight:800}
+
+  .row{top:1446px; gap:18px; padding:0 70px}
+  .box{border-radius:22px; display:flex; flex-direction:column; justify-content:center; height:170px}
+  .date{background:var(--green); width:330px; align-items:center; text-align:center; box-shadow:0 16px 40px rgba(0,168,89,.45)}
+  .date .k{font-size:24px; font-weight:800; letter-spacing:.08em; text-transform:uppercase}
+  .date .d{font-size:64px; font-weight:900; line-height:1; margin:4px 0 6px}
+  .date .s{font-size:21px; font-weight:700; background:rgba(0,0,0,.28); padding:4px 14px; border-radius:999px}
+  .cta{flex:1; border:4px solid #fff; background:rgba(0,0,0,.55); backdrop-filter:blur(6px); padding:0 30px; align-items:flex-start}
+  .cta .k{font-size:26px; font-weight:700}
+  .cta .kw{font-size:56px; font-weight:900; color:#3BF08F; line-height:1.05; letter-spacing:.01em}
+  .cta .s{font-size:24px; font-weight:600; color:#e6efe9}
+
+  .handle{top:1690px; font-size:28px; font-weight:600; color:#cfdcd3; letter-spacing:.04em; align-items:center; gap:12px}
+  .handle svg{width:30px;height:30px}
+</style>
+</head>
+<body>
+<div class="art" id="art">
+  <div class="abs logo"><img src="logo-emblema.png" alt="URUZ FIT"></div>
+
+  <div class="abs tag"><div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-4-5.5-1.5S10 8 12 8zm0 0c1.5-3 5-4 5.5-1.5S14 8 12 8z"/></svg>
+    Natal Uruz Fit</div></div>
+
+  <h1><span class="l1">2027 começa</span><span class="l2">em dezembro.</span></h1>
+
+  <p class="abs sub"><span>Condições especiais de <b>matrícula e planos</b><br>para quem <span class="hl">não vai esperar janeiro.</span></span></p>
+
+  <div class="abs row">
+    <div class="box date">
+      <span class="k">Somente até</span>
+      <span class="d">08/12</span>
+      <span class="s">Vagas limitadas</span>
+    </div>
+    <div class="box cta">
+      <span class="k">Mande</span>
+      <span class="kw">"PRESENTE"</span>
+      <span class="s">no direct e descubra sua condição</span>
+    </div>
+  </div>
+
+  <div class="abs handle">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#cfdcd3" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#cfdcd3" stroke="none"/></svg>
+    @uruzfit.academia
+  </div>
+</div>
+</body>
+</html>
