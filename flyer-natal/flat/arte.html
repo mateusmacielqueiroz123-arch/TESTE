@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Montserrat:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+  @page { size: 1080px 1350px; margin: 0 }
+  :root{ --g:#00A859; --g2:#16C46C; --g3:#4BE897; --bg:#0A0D0B; --ink:#06140C;
+         --flat:linear-gradient(165deg, #2FDB85 0%, #10BE67 32%, #00A859 64%, #008A4A 100%) }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#000; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .art{position:relative; width:1080px; height:1350px; overflow:hidden; background:var(--bg); font-family:'Montserrat',sans-serif; color:#fff}
+  .L{position:absolute; inset:0; pointer-events:none}
+  .tech{font-family:'Orbitron',sans-serif; text-transform:uppercase}
+
+  /* ---------- fundo: academia escura, quase só textura ---------- */
+  .gym{background:url(fundo-gym.jpg) center/cover no-repeat; opacity:.78; filter:grayscale(1) contrast(1.12) brightness(.9)}
+  .dim{background:linear-gradient(90deg, rgba(10,13,11,.70) 0%, rgba(10,13,11,.42) 50%, rgba(10,13,11,.25) 100%)}
+
+  /* ---------- formas chapadas com grão ---------- */
+  .shape{position:absolute; inset:0; background-blend-mode:multiply, soft-light, normal}
+  .bolt-l{clip-path:polygon(320px -60px, 590px -60px, 362px 213px, 560px 213px, 50px 590px, 242px 278px, 62px 278px);
+        background:url(speckle.png) 70px 20px/620px 620px, url(nuvem.png) 0 0/1080px 1350px, linear-gradient(165deg, #11A55C 0%, #008F4B 45%, #006E3A 100%)}
+  .bolt-a{clip-path:polygon(840px -80px, 1200px -80px, 896px 500px, 1160px 500px, 480px 1300px, 736px 638px, 496px 638px);
+        background:url(speckle.png) 0 0/620px 620px, url(nuvem.png) 0 0/1080px 1350px, var(--flat)}
+  .bolt-b{clip-path:polygon(1010px 760px, 1180px 760px, 1040px 960px, 1150px 960px, 900px 1260px, 990px 1010px, 900px 1010px);
+        background:url(speckle.png) 40px 90px/620px 620px, url(nuvem.png) 0 0/1080px 1350px, var(--flat)}
+
+  /* ---------- herói ---------- */
+  .hero{position:absolute; left:356px; top:372px; width:800px;
+        filter:drop-shadow(-12px 16px 22px rgba(0,0,0,.50)) drop-shadow(0 0 16px rgba(22,196,108,.28))}
+  .contact{position:absolute; left:440px; top:1214px; width:460px; height:44px; background:radial-gradient(ellipse at center, rgba(0,0,0,.75) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,0) 72%); filter:blur(4px)}
+
+  /* ---------- rodapé verde chapado (a caixa apoia nele) ---------- */
+  .foot{position:absolute; left:0; right:0; top:1236px; bottom:0;
+        background:url(speckle.png) 120px 30px/620px 620px, url(nuvem.png) 0 -1100px/1080px 1350px, linear-gradient(180deg, #12C069 0%, #00A859 50%, #009651 100%); background-blend-mode:multiply, soft-light, normal}
+  .foot .logo{position:absolute; left:56px; top:15px; height:84px; filter:brightness(0) invert(1)}
+  .foot .sep{position:absolute; left:196px; top:26px; width:2px; height:62px; background:rgba(6,20,12,.35)}
+  .grp{position:absolute; left:224px; top:29px; display:flex; align-items:center; gap:13px}
+  .grp .ic{flex:none; width:56px; height:56px; border-radius:50%; background:var(--ink); display:grid; place-items:center}
+  .grp .ic svg{width:27px; height:27px}
+  .grp .t1{font-weight:800; font-size:17px; letter-spacing:.02em; color:#fff; white-space:nowrap; transform:skewX(-10deg); transform-origin:left center}
+  .grp .t2{font-weight:700; font-size:14.5px; color:var(--ink); margin-top:3px; letter-spacing:.01em}
+  .date{position:absolute; right:60px; top:22px; height:70px; padding:0 24px 0 26px; display:flex; align-items:center; gap:14px; background:var(--ink); transform:skewX(-10deg); transform-origin:right bottom}
+  .date .l{font-weight:700; font-size:11.5px; line-height:1.3; letter-spacing:.12em; color:var(--g3)}
+  .date .n{font-weight:900; font-size:38px; letter-spacing:.01em; line-height:1; color:#fff}
+  .date i{display:block; width:2px; height:36px; background:rgba(75,232,151,.45)}
+  .date .r{font-weight:700; font-size:11.5px; line-height:1.3; letter-spacing:.12em; color:#fff}
+
+  /* ---------- textos ---------- */
+  .z{position:absolute; z-index:5}
+  .kick{left:60px; top:606px; display:flex; align-items:center; gap:12px; font-weight:700; font-size:13px; letter-spacing:.26em; color:var(--g3)}
+  .kick i{display:block; width:34px; height:3px; background:var(--g2); transform:skewX(-30deg)}
+  .hl{left:56px; top:634px; font-weight:900; line-height:1.02; letter-spacing:.004em; transform:skewX(-10deg); transform-origin:left bottom; filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+  .hl span{display:block; width:max-content; -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hl .a{font-size:45px; background-image:linear-gradient(180deg,#FFFFFF 25%,#C9D3CD 100%)}
+  .hl .b{font-size:72px; background-image:linear-gradient(180deg,#7CF5B5 0%,#16C46C 52%,#00A859 100%); margin-top:2px}
+  .hl .c{font-size:84px; background-image:linear-gradient(180deg,#FFFFFF 25%,#C3CEC8 100%)}
+
+  .box{left:56px; top:886px; width:384px; border:1.5px solid var(--g2); padding:15px 18px 16px; font-size:17.5px; line-height:1.46; font-weight:500; color:#EDF3EF; background:rgba(10,13,11,.40)}
+  .box b{font-weight:800; color:#fff}
+
+  .cta{left:62px; top:1040px; width:378px; height:62px; transform:skewX(-10deg); transform-origin:left bottom; display:flex; align-items:center; justify-content:space-between; padding:0 18px 0 22px;
+       background:url(speckle.png) 300px 200px/620px 620px, linear-gradient(180deg,#22CF78 0%, #00A859 100%); background-blend-mode:multiply, normal}
+  .cta span{font-weight:900; font-size:16px; letter-spacing:.03em; color:var(--ink); white-space:nowrap}
+  .cta svg{width:26px; height:26px; flex:none}
+  .ctanote{left:60px; top:1116px; font-size:14px; font-weight:600; color:#aebbb3; letter-spacing:.01em}
+  .dots{left:60px; top:1168px; width:118px; height:34px; opacity:.55}
+
+  .badge{left:836px; top:58px; width:200px; height:200px}
+
+  /* ---------- objetos ---------- */
+  .orn{position:absolute; left:24px; top:-30px; width:310px; filter:drop-shadow(-8px 14px 16px rgba(0,0,0,.45))}
+  .db2{position:absolute; left:890px; top:1010px; width:320px; transform:rotate(24deg); filter:blur(6px) brightness(.8)}
+  .grain{background:url(grao.png) 0 0/1080px 1350px; mix-blend-mode:overlay; opacity:.34}
+</style>
+</head>
+<body>
+<div class="art" id="art">
+  <div class="L gym"></div>
+  <div class="L dim"></div>
+
+  <!-- formas chapadas -->
+  <div class="shape bolt-l"></div>
+  <div class="shape bolt-a"></div>
+  <div class="shape bolt-b"></div>
+  <svg class="L" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="792,-70 1152,-70 848,510 1112,510 432,1310 688,648 448,648" fill="none" stroke="#16C46C" stroke-opacity=".55" stroke-width="2"/>
+    <polygon points="352,-48 622,-48 394,225 592,225 82,602 274,290 94,290" fill="none" stroke="#16C46C" stroke-opacity=".5" stroke-width="2"/>
+  </svg>
+
+  <!-- rodapé / prateleira -->
+  <div class="foot">
+    <img class="logo" src="logo.svg" alt="URUZ FIT">
+    <div class="sep"></div>
+    <div class="grp">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#4BE897" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="#4BE897" stroke="none"/></svg></span>
+      <span><div class="t1 tech">@uruzfit.academia</div><div class="t2">Fale com a nossa equipe</div></span>
+    </div>
+    <div class="date tech"><span class="l">Somente<br>até</span><span class="n">O8/12</span><i></i><span class="r">Vagas<br>limitadas</span></div>
+  </div>
+
+  <!-- herói -->
+  <div class="contact"></div>
+  <img class="hero" src="hero.png" alt="">
+
+  <!-- selo circular -->
+  <svg class="z badge" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+    <defs><path id="ring" d="M110,110 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
+    <circle cx="110" cy="110" r="108" fill="#06140C"/>
+    <circle cx="110" cy="110" r="101" fill="none" stroke="#16C46C" stroke-width="1.6"/>
+    <circle cx="110" cy="110" r="64" fill="none" stroke="#16C46C" stroke-width="1.6"/>
+    <text font-family="Orbitron, sans-serif" font-weight="700" font-size="14.2" fill="#4BE897" textLength="520" lengthAdjust="spacing"><textPath href="#ring" startOffset="0" textLength="520" lengthAdjust="spacing">NATAL URUZ FIT • 2O26 • NATAL URUZ FIT • 2O26 •</textPath></text>
+    <g fill="none" stroke="#4BE897" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="84" y="108" width="52" height="36" rx="2"/>
+      <rect x="78" y="94" width="64" height="15" rx="2"/>
+      <path d="M110 94v50"/>
+      <path d="M110 94c-6-16-24-18-25-8s14 9 25 8zm0 0c6-16 24-18 25-8s-14 9-25 8z"/>
+    </g>
+  </svg>
+
+  <!-- textos -->
+  <div class="z kick tech"><i></i>Campanha de Natal</div>
+  <h1 class="z hl tech"><span class="a">Seu presente</span><span class="b">de Natal</span><span class="c">chegou!</span></h1>
+  <p class="z box">A URUZ FIT preparou <b>condições especiais de matrícula e planos</b> pra você não esperar janeiro.</p>
+  <div class="z cta tech"><span>Mande “presente” no direct</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#06140C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+  </div>
+  <div class="z ctanote">e descubra a condição que separamos pra você.</div>
+  <svg class="z dots" viewBox="0 0 118 34" xmlns="http://www.w3.org/2000/svg" fill="#16C46C">
+    <g id="row"><circle cx="3" cy="3" r="2.2"/><circle cx="19" cy="3" r="2.2"/><circle cx="35" cy="3" r="2.2"/><circle cx="51" cy="3" r="2.2"/><circle cx="67" cy="3" r="2.2"/><circle cx="83" cy="3" r="2.2"/><circle cx="99" cy="3" r="2.2"/><circle cx="115" cy="3" r="2.2"/></g>
+    <use href="#row" y="14"/><use href="#row" y="28"/>
+  </svg>
+
+  <!-- objetos -->
+  <img class="orn" src="enfeites-vermelho.png" alt="">
+  <img class="db2" src="halter.png" alt="">
+
+  <div class="L grain" style="z-index:9"></div>
+</div>
+</body>
+</html>
