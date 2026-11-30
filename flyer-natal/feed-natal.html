@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  @page { size: 1080px 1350px; margin: 0 }
+  :root{ --green:#00A859; --green-hi:#14C46C; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#000; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .art{position:relative; width:1080px; height:1350px; overflow:hidden; color:#fff; font-family:'Inter',sans-serif;
+       background:#000 url(hero-feed.png) center/cover no-repeat}
+  .art::after{content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 38%, rgba(0,0,0,0) 55%),
+      linear-gradient(0deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 14%, rgba(0,0,0,0) 28%)}
+  .z{position:absolute; z-index:2}
+
+  .logo{left:72px; top:64px; width:176px}
+  .season{right:72px; top:78px; font-size:22px; font-weight:500; letter-spacing:.02em; color:#e9efe9}
+
+  h1{left:68px; top:236px; font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:146px; line-height:.92; letter-spacing:.005em}
+  h1 span{display:block}
+  h1 .g{color:var(--green-hi)}
+
+  .body{left:72px; top:676px; width:420px; font-size:27px; line-height:1.38; font-weight:400; color:#eef3ef}
+  .body b{font-weight:700; color:#fff}
+
+  .until{left:72px; bottom:150px; font-size:24px; font-weight:500; color:#eef3ef; display:flex; align-items:center; gap:12px}
+  .until .dot{width:7px; height:7px; border-radius:50%; background:var(--green-hi)}
+  .pill{left:72px; bottom:68px; height:66px; padding:0 14px 0 32px; border-radius:999px; background:var(--green);
+        display:flex; align-items:center; gap:22px; font-family:'Bebas Neue',sans-serif; font-size:33px; letter-spacing:.03em; color:#03120a;
+        box-shadow:0 10px 34px rgba(0,168,89,.35)}
+  .pill .arr{width:42px; height:42px; border-radius:50%; background:#03120a; display:grid; place-items:center}
+  .pill .arr svg{width:22px; height:22px}
+  .handle{right:72px; bottom:88px; font-size:22px; font-weight:500; color:#d7e0d9}
+</style>
+</head>
+<body>
+<div class="art">
+  <img class="z logo" src="logo-uruz-vetor.svg" alt="URUZ FIT">
+  <div class="z season">Natal 2026</div>
+
+  <h1 class="z"><span>2027</span><span>começa em</span><span class="g">dezembro.</span></h1>
+
+  <p class="z body">Condições especiais de <b>matrícula e planos</b> para quem não vai esperar janeiro.</p>
+
+  <div class="z until">Só até 08/12 <span class="dot"></span> Vagas limitadas</div>
+  <div class="z pill">Mande PRESENTE no direct
+    <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="#14C46C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+  <div class="z handle">@uruzfit.academia</div>
+</div>
+</body>
+</html>
